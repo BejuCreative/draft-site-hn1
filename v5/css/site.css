@@ -1302,7 +1302,7 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
 }
 
 /* 11-28 JUDY (Benas call): header bigger, her credentials line back under the title, text a bit bigger.
-   The bigger header only on screens 821px+ tall, so the hero still fits one screen on short laptops (Simas 11-27). */
+   Now on all screens (Judy A02-05). */
 @media all {
   :root { --hh: 244px; }
   .hb5 .hj .brand-phc { width: 52px; height: 52px; margin-bottom: 7px; }
@@ -1388,7 +1388,7 @@ body { font-size: 18px; }
 .hol-main span { font-weight: 500; color: var(--gold-ink); white-space: nowrap; }
 .hol-sub { margin: 4px 0 0; font-size: 13px; color: var(--ink-soft); }
 .rcl-note.holiday { margin: 10px 0 0; padding: 0; background: none; border: 0; color: var(--gold-2); }
-.holiday.is-over { display: none; }
+.holiday.is-over, .hol-badge.is-over { display: none; }
 /* ---------- 11-28 JUDY item 19: bundle card ---------- */
 .bundle-card { margin-top: 18px; padding: 20px 22px; border-radius: 18px; border: 1px dashed rgba(185, 138, 92, .6); background: #fff; }
 .bc-tag { margin: 0 0 6px; font: 600 11px var(--caps); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink); }
