@@ -1,0 +1,37 @@
+old_path,new_path,status,note
+/,/,KEEP,Homepage; same path on new site
+/Be_The_Cause_Free_Sample.pdf,/Be_The_Cause_Free_Sample.pdf,KEEP,Her file; do not redirect
+/_next/*,/_next/*,KEEP,Old site build assets; harmless to leave
+/about-dr-judy,/about/,301,About/bio page
+/authorize-checkout*,/authorize-checkout*,KEEP,Her checkout system; do not redirect (wildcard)
+/blog,/articles/,301,Blog index to Articles index
+/blog/a-day-in-the-life-of-living-with-a-narcissist,/articles/,301,consider migrating this post (ranks?)
+/blog/breaking-free-steps-to-heal-from-narcissistic-abuse,/articles/,301,consider migrating this post (ranks?)
+/blog/choosing-a-narcissistic-relationship-whats-in-it-for-us,/articles/,301,consider migrating this post (ranks?)
+/blog/cognitive-dissonance-narcissistic-defense-and-the-recruitment-of-the-intimate-partner,/articles/,301,consider migrating this post (ranks?)
+/blog/divorcing-a-narcissist-be-prepared,/articles/divorcing-a-narcissist-be-prepared/,301,Post has a new page
+/blog/how-childhood-wounds-make-you-vulnerable-to-narcissistic-abuse,/articles/how-childhood-wounds-make-you-vulnerable-to-narcissistic-abuse/,301,Post has a new page
+/blog/how-do-you-know-if-your-spouse-is-a-narcissist,/articles/,301,consider migrating this post (ranks?)
+/blog/how-to-recognize-the-signs-of-narcissistic-abuse-in-relationships,/articles/,301,consider migrating this post (ranks?)
+/blog/narcissism-and-bullying-the-gift-2015-analysis,/articles/,301,consider migrating this post (ranks?)
+/blog/narcissistic-abuse-by-proxy,/articles/narcissistic-abuse-by-proxy/,301,Post has a new page
+/blog/narcissistic-families-and-the-golden-child,/articles/,301,consider migrating this post (ranks?)
+/blog/narcissistic-mothers-and-food-abuse,/articles/,301,consider migrating this post (ranks?)
+/blog/signs-and-symptoms-or-narcissistic-abuse,/articles/,301,consider migrating this post (ranks?)
+/blog/the-long-term-effects-of-narcissistic-parenting-on-emotional-well-being,/articles/,301,consider migrating this post (ranks?)
+/blog/the-shame-and-guilt-of-pulling-out-of-a-bad-relationship-with-a-narcissist,/articles/,301,consider migrating this post (ranks?)
+/blog/why-cant-i-leave-narcissist-trauma-bond,/articles/why-cant-i-leave-narcissist-trauma-bond/,301,Post has a new page
+/blog/why-do-we-stay-understanding-the-psychology-behind-narcissistic-relationships,/articles/,301,consider migrating this post (ranks?)
+/divorcing-a-narcissist,/divorcing-a-narcissist/,KEEP,Same page exists on new site (trailing slash)
+/episodes,/episodes,KEEP,Her side; not redirected
+/free-consultation,/request-session/,301,Contact/session request
+/healing-childhood-wounds-course,/program/,301,Program/course page
+/healing-from-narcissistic-abuse-course,/program/,301,Program/course page
+/healing-programs-bundle,/healing-programs-bundle,KEEP,Her checkout system; do not redirect
+/images/*,/images/*,KEEP,Asset folder; do not redirect (wildcard)
+/login,/login,KEEP,System page on her side (blocked in robots.txt); confirm with team
+/logos/*,/logos/*,KEEP,Asset folder; do not redirect (wildcard)
+/pay-session,/pay-session,KEEP,Her payment system; do not redirect
+/quiz,/,301,check - 404 on old site already; linked from old homepage; send to home or /free-video/
+/reviews,/,301,check - no reviews page on new site; consider /about/
+/thank-you,/thank-you,KEEP,Post-purchase page on her side (blocked in robots.txt); confirm with team
