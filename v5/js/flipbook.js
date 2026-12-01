@@ -1,5 +1,4 @@
-/* 11-28 JUDY item 17: an open journal that keeps turning pages forever (loops).
-   One leaf turns over the spine; under it the next spread is already in place. */
+
 (function () {
   'use strict';
   var fb = document.getElementById('flipbook');

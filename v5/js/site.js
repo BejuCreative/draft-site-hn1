@@ -219,7 +219,7 @@
     ctl.fromTo('#lensSvg .impact', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.15, ease: 'back.out(3)' }, 0)
        .to(cracks.filter(function (p) { return !p.classList.contains('thin'); }), { strokeDashoffset: 0, duration: 0.6, stagger: 0.05 }, 0.1)
        .to(cracks.filter(function (p) { return p.classList.contains('thin'); }), { strokeDashoffset: 0, duration: 0.3, stagger: 0.04 }, 0.55);
-    /* 11-28 JUDY: after the crack, the little i appears, then it expands into the BIG I (her 2 images) */
+    
     var itl = ctl, o = 0.95;
     itl.fromTo('#lensLittle', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3 }, o)
        .to('.lens-cap .lc-1', { opacity: 0, duration: 0.15 }, o + 0.05)
@@ -236,7 +236,7 @@
     gsap.fromTo('#lensSvg', { rotation: -8 }, { rotation: 4, ease: 'none', scrollTrigger: { trigger: '#recognize', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
-  /* ---------- 11-28 JUDY item 12: reclaim yourself, BIG I -> little i -> BIG I ---------- */
+  
   if (motion && document.getElementById('reclaim')) {
     var rtl = gsap.timeline({ scrollTrigger: { trigger: '#reclaim', start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
     rtl.to('.rcl-big', { scale: 0.5, opacity: 0, duration: 0.3, ease: 'power1.in' }, 0.1)
@@ -576,7 +576,7 @@
     }, { passive: true });
   })();
 
-  /* ---------- request form (mailto placeholder) ---------- */
+  
   var rf = $('#requestForm');
   if (rf) rf.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -593,7 +593,7 @@
     var th = $('#rqThanks'); th.hidden = false; th.focus();
   });
 
-  /* ---------- waitlist forms (mailto placeholder, same pattern as the request form) ---------- */
+  
   $$('form[data-waitlist]').forEach(function (wf) {
     wf.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -651,5 +651,5 @@
   html.classList.add('ready');
 })();
 
-/* 11-28 JUDY item 18: hide the holiday badge after Dec 31 (LA time) */
+
 (function () { var now = Date.now(); document.querySelectorAll('.holiday[data-until], .hol-badge[data-until]').forEach(function (e) { if (now > Date.parse(e.getAttribute('data-until'))) e.classList.add('is-over'); }); })();

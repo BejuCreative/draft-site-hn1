@@ -65,7 +65,7 @@
       if (tear && c > 0.3) { r = 0.6 + ((t * 0.12 + a * 3 + b) % 1) * 1.1; return [Math.cos(an) * r, Math.sin(an) * r, 1.15]; }
       return [Math.cos(an) * r, Math.sin(an) * r, 0.75];
     },
-    function paradigm(i, t, a, b, c) { /* 11-28 JUDY: three overlapping discs like her logo (one on top) + a small sparkle where they meet */
+    function paradigm(i, t, a, b, c) { 
       if (c > 0.955) { /* sparkle: a few points in a tight, softly pulsing cluster at the centre */
         var sa = a * TAU + t * 0.6, sr = (0.03 + b * 0.07) * (0.85 + 0.15 * Math.sin(t * 2.4 + a * 6));
         return [Math.cos(sa) * sr, 0.05 + Math.sin(sa) * sr, 1.25];
@@ -163,8 +163,7 @@
       var slides = stage.querySelectorAll('.ch-list .ch-slide');
 
       gsap.set([intro, outro], { xPercent: -50, yPercent: -50 });
-      /* 11-28 JUDY: the intro line types itself on scroll: "Decode your past" (ashy yellow), "..." one dot at a time,
-         a short pause, then "Recode your future" (bright white). Static pages (no motion) show the whole line. */
+      
       var twEl = intro && intro.querySelector('.ch-type'), tw = [], twW = 0;
       if (twEl) {
         (function walk(n) {

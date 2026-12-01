@@ -1,15 +1,9 @@
-/* Healing Narcissistic Wounds, Site A redesign.
-   Light embossed-paper chapters + dark cinematic chapters. Palette from the Healing dossier. */
-
-/* v4: fonts are self-hosted (no third-party round trip) and preloaded in each page head.
-   The fallback faces are metric-matched, so the swap to the real font moves nothing. */
 @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("../fonts/cinzel.woff2") format("woff2"); }
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("../fonts/cormorant.woff2") format("woff2"); }
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500 600; font-display: swap; src: url("../fonts/cormorant-italic.woff2") format("woff2"); }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/manrope.woff2") format("woff2"); }
 @font-face { font-family: "Cinzel Fallback"; font-weight: 100 550; src: local("Georgia"); size-adjust: 101.07%; ascent-override: 96.56%; descent-override: 36.81%; line-gap-override: 0%; }
 @font-face { font-family: "Cinzel Fallback"; font-weight: 551 900; src: local("Georgia Bold"), local("Georgia-Bold"); size-adjust: 93.4%; ascent-override: 104.49%; descent-override: 39.84%; line-gap-override: 0%; }
-/* Fallbacks are measured per weight against Georgia/Arial (regular and bold), so lines break the same before and after the swap. */
 @font-face { font-family: "Cormorant Fallback"; font-style: normal; font-weight: 100 550; src: local("Georgia"); size-adjust: 88.54%; ascent-override: 104.37%; descent-override: 32.41%; line-gap-override: 0%; }
 @font-face { font-family: "Cormorant Fallback"; font-style: normal; font-weight: 551 900; src: local("Georgia Bold"), local("Georgia-Bold"); size-adjust: 76.4%; ascent-override: 120.96%; descent-override: 37.57%; line-gap-override: 0%; }
 @font-face { font-family: "Cormorant Fallback"; font-style: italic; font-weight: 100 550; src: local("Georgia Italic"), local("Georgia-Italic"); size-adjust: 78.73%; ascent-override: 117.38%; descent-override: 36.45%; line-gap-override: 0%; }
@@ -77,7 +71,6 @@ ul, ol { padding: 0; list-style: none; }
 .wrap { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 var(--gut); }
 .center { text-align: center; }
 
-/* Paper grain: one static layer, no blend mode (cheap to composite). */
 .grain {
   position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: .5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -91,14 +84,12 @@ ul, ol { padding: 0; list-style: none; }
 .progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 120; pointer-events: none; }
 .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2), var(--rose)); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* ---------- type ---------- */
 .eyebrow { font: 600 12.5px/1.4 var(--caps); letter-spacing: .24em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 18px; }
 .eyebrow.gold { color: var(--gold-2); }
 .h2 { font: 600 clamp(36px, 4.7vw, 64px)/1.04 var(--serif); color: var(--plum); letter-spacing: -.005em; text-shadow: 0 1px 0 rgba(255, 255, 255, .6); text-wrap: balance; }
 .h2-quote { font-style: italic; font-weight: 500; font-size: clamp(32px, 4.2vw, 58px); }
 .h2.light, .h3.light { color: var(--paper); text-shadow: none; }
 .h3 { font: 600 clamp(28px, 3vw, 40px)/1.1 var(--serif); color: var(--plum); }
-/* Text widths in em, not ch: ch depends on the loaded font, so it jumped when the web font swapped in. Same widths as before. */
 .lead { font-size: clamp(17px, 1.35vw, 19px); color: var(--ink-soft); max-width: 36.6em; }
 .lead.light, p.light { color: rgba(243, 231, 227, .82); }
 .sec-head { margin-bottom: clamp(40px, 6vw, 80px); }
@@ -111,7 +102,6 @@ ul, ol { padding: 0; list-style: none; }
 .split-words .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .1em; margin-bottom: -.1em; }
 .split-words .wi { display: inline-block; will-change: auto; }
 
-/* ---------- buttons ---------- */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1px solid transparent;
@@ -138,7 +128,6 @@ ul, ol { padding: 0; list-style: none; }
 .inline:hover { color: var(--plum-2); text-decoration-color: var(--plum-2); }
 .inline.light { color: var(--gold-2); }
 
-/* ---------- header ---------- */
 .site-header {
   position: fixed; left: 0; right: 0; top: 0; z-index: 100; height: var(--hh);
   display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(16px, 3vw, 36px);
@@ -180,7 +169,6 @@ ul, ol { padding: 0; list-style: none; }
   .on-dark .nav { background: rgba(16, 8, 11, .98); color: var(--paper); }
 }
 
-/* ======================= HERO ======================= */
 .hero { position: relative; }
 .hero-stage {
   position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden;
@@ -259,7 +247,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .hero-bk { margin-top: 6px; }
 }
 
-/* ======================= PRESS ======================= */
 .press { padding: 44px var(--gut) 20px; text-align: center; background: linear-gradient(#E9D6CF, var(--cream) 60%); }
 .press .eyebrow { margin-bottom: 18px; }
 .press-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px clamp(22px, 4vw, 52px); max-width: 1100px; margin: 0 auto; }
@@ -267,10 +254,8 @@ html:not(.fx) .scroll-cue { display: none; }
 .press-logos li:hover img { opacity: .95; filter: none; }
 .press-shows { margin-top: 18px; font: italic 500 16px var(--serif); color: var(--ink-soft); }
 
-/* ======================= SECTIONS ======================= */
 .sec { position: relative; padding: clamp(84px, 11vw, 160px) 0; }
 
-/* -- recognise -- */
 .recog { background: radial-gradient(ellipse 60% 50% at 50% 55%, #FBF4F0 0%, var(--cream) 70%); }
 .recog-grid { display: grid; grid-template-columns: 1fr minmax(300px, 400px) 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
 .signs .sign { position: relative; padding: 22px 0; border-top: 1px solid var(--line); }
@@ -302,7 +287,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .sign { padding: 18px 0 !important; }
 }
 
-/* -- journey -- */
 .journey { background: linear-gradient(180deg, var(--cream) 0%, #F7EEE6 45%, #FDF7EA 100%); overflow: hidden; }
 .journey::after { content: ""; position: absolute; left: 50%; bottom: -20%; width: 120vw; height: 60%; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 100%, rgba(255, 246, 226, .95), rgba(255, 246, 226, 0) 60%); pointer-events: none; }
 .road { position: relative; margin: 0 auto; max-width: 1000px; }
@@ -345,7 +329,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .compass { width: 84px; height: 84px; right: 0; bottom: -70px; }
 }
 
-/* -- mind map -- */
 .mindmap { background: radial-gradient(ellipse 70% 60% at 35% 55%, #FBF3EE 0%, #F1E2DB 70%); }
 .mm-trinity { width: 46px; height: 46px; margin: 0 auto 16px; color: var(--gold); }
 .mm-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
@@ -391,7 +374,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .mm-nodes b { width: 22px; height: 22px; font-size: 11px; }
 }
 
-/* ======================= DARK CHAPTERS ======================= */
 .chapters { position: relative; background: #F1E2DB; }
 .ch-stage { position: relative; }
 .ch-dark { position: relative; color: var(--paper); background: radial-gradient(ellipse 80% 70% at 60% 50%, #2b0f19 0%, #14080c 55%, var(--night) 100%); padding: 120px var(--gut); }
@@ -414,7 +396,6 @@ html:not(.fx) .scroll-cue { display: none; }
 .ch-tag { margin-top: 20px; font: 600 clamp(14.5px, 1.2vw, 17px)/1.5 var(--caps); letter-spacing: .16em; text-transform: uppercase; color: var(--rose-glow); max-width: 21.56em; }
 .ch-body { margin-top: 14px; font: 500 clamp(19px, 1.6vw, 23px)/1.45 var(--serif); color: rgba(243, 231, 227, .84); max-width: 19.08em; }
 
-/* pinned cinematic mode (JS + motion only) */
 .fx .ch-stage { height: 100vh; height: 100svh; overflow: hidden; }
 .fx .ch-dark { position: absolute; inset: 0; padding: 0; clip-path: circle(0% at 50% 50%); }
 .fx .ch-slide { position: absolute; margin: 0; opacity: 0; visibility: hidden; }
@@ -433,7 +414,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .fx .ch-hud { top: calc(var(--hh) + 12px); font-size: 10px; gap: 10px; }
 }
 
-/* ======================= PROGRAM ======================= */
 .program { background: linear-gradient(180deg, var(--cream), #F6ECE7); }
 .program-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 100px); align-items: center; }
 .pg-stack { position: relative; width: min(100%, 540px); aspect-ratio: 1 / 1.06; margin: 0 auto; }
@@ -462,15 +442,12 @@ html:not(.fx) .scroll-cue { display: none; }
   .program-grid { grid-template-columns: 1fr; }
   .pg-stack { width: min(100%, 420px); }
   .pg-page li { font-size: 11px; }
-  .pg-page { right: 6px; } /* the 4deg tilt pushed the card 3px past a 375px screen */
-}
+  .pg-page { right: 6px; } }
 
-/* spotlight cards (desktop pointer) */
 .spot { --mx: 50%; --my: 50%; }
 .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 236, 205, .55), rgba(255, 236, 205, 0) 60%); }
 .spot:hover::after { opacity: 1; }
 
-/* ======================= MEET ======================= */
 .meet { background: radial-gradient(ellipse 70% 80% at 70% 50%, #3d1626 0%, #220d15 55%, #12070b 100%); color: var(--paper); overflow: hidden; }
 .motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .meet-grid { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
@@ -501,7 +478,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .ring-text text { font-size: 15px; }
 }
 
-/* ======================= BOOKLET ======================= */
 .booklet { background: radial-gradient(ellipse 60% 70% at 25% 50%, #F6E6E0 0%, #EAD3CC 75%); }
 .booklet-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 6vw, 100px); align-items: center; }
 .bk-visual { position: relative; perspective: 1100px; display: grid; place-items: center; }
@@ -538,7 +514,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .bk-cover { width: min(270px, 66vw); }
 }
 
-/* ======================= DIVORCE ======================= */
 .divorce { position: relative; padding: clamp(56px, 7vw, 90px) 0; background: linear-gradient(120deg, #3a1222, var(--plum) 50%, #5E2A3E); overflow: hidden; }
 .divorce::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 40% 80% at 85% 50%, rgba(227, 190, 143, .18), transparent 70%); }
 .divorce-in { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
@@ -546,7 +521,6 @@ html:not(.fx) .scroll-cue { display: none; }
 .dv-links { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 @media (max-width: 900px) { .divorce-in { grid-template-columns: 1fr; } }
 
-/* ======================= REVIEWS ======================= */
 .reviews { background: var(--cream); }
 .rv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .review { position: relative; padding: 44px 30px 30px; border-radius: 24px; background: linear-gradient(170deg, #FFFCFA, #F6ECE7); box-shadow: var(--emboss); }
@@ -555,7 +529,6 @@ html:not(.fx) .scroll-cue { display: none; }
 .review figcaption { margin-top: 20px; font: 600 11.5px var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-ink); }
 @media (max-width: 900px) { .rv-grid { grid-template-columns: 1fr; } }
 
-/* ======================= REQUEST ======================= */
 .request { background: radial-gradient(ellipse 60% 70% at 80% 40%, #F8ECE7, #EBD8D1 80%); }
 .request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 100px); align-items: center; }
 .rq-note { margin: 22px 0 26px; font: italic 500 clamp(20px, 1.8vw, 25px)/1.4 var(--serif); color: var(--plum); }
@@ -576,7 +549,6 @@ html:not(.fx) .scroll-cue { display: none; }
 .rq-thanks .t-big { font: 600 40px var(--serif); color: var(--plum); }
 @media (max-width: 900px) { .request-grid { grid-template-columns: 1fr; } }
 
-/* ======================= ABOUT + SHOW ======================= */
 .about { background: linear-gradient(180deg, var(--cream), #F7EEEA); }
 .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 6vw, 100px); align-items: center; }
 .ab-portrait { position: relative; width: min(100%, 400px); margin: 0 auto; }
@@ -608,7 +580,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .creds { grid-template-columns: 1fr; }
 }
 
-/* ======================= BOOKS ======================= */
 .books { background: linear-gradient(180deg, #F7EEEA, var(--paper)); }
 .book-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 60px); }
 .book { text-align: center; }
@@ -621,7 +592,6 @@ html:not(.fx) .scroll-cue { display: none; }
 .book .inline { display: block; margin-top: 10px; font-size: 14.5px; }
 @media (max-width: 900px) { .book-grid { grid-template-columns: 1fr; gap: 64px; } }
 
-/* ======================= ARTICLES ======================= */
 .articles { background: var(--cream); }
 .ar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 44px; }
 .article { position: relative; display: flex; flex-direction: column; padding: 30px; border-radius: 24px; text-decoration: none; background: linear-gradient(170deg, #FFFCFA, #F6ECE7); box-shadow: var(--emboss); transition: transform .5s var(--ease); }
@@ -632,7 +602,6 @@ html:not(.fx) .scroll-cue { display: none; }
 .article .more { margin-top: 18px; font: 600 12px var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-ink); }
 @media (max-width: 900px) { .ar-grid { grid-template-columns: 1fr; } }
 
-/* ======================= FOOTER ======================= */
 .footer { position: relative; padding: 0 0 40px; color: rgba(243, 231, 227, .8); background: linear-gradient(180deg, #2a0f19 0%, #170a0f 40%, var(--night) 100%); overflow: hidden; }
 .ft-art { position: relative; height: clamp(150px, 18vw, 230px); background: linear-gradient(180deg, var(--cream) 0%, #EAD3CC 50%, #C9A3A0 86%, #2a0f19 100%); }
 .family { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; }
@@ -663,18 +632,15 @@ html:not(.fx) .scroll-cue { display: none; }
 .divider.light { color: var(--gold-2); }
 @media (max-width: 900px) { .ft-grid { grid-template-columns: 1fr; } }
 
-/* ======================= MOTION INITIAL STATES (only when JS motion is on) ======================= */
 .fx .rv { opacity: 0; transform: translateY(26px); }
 .fx .split-words .wi { transform: translateY(105%); }
 .nofx .rv, .nofx .split-words .wi { opacity: 1 !important; transform: none !important; }
 
-/* reduced motion: everything final, nothing spins */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 .rm .cursor-light { display: none; }
 
-/* hero video frame: gold orbits + sparks (sparks moved by js/hero.js) */
 .orbits { position: absolute; left: -6%; right: -6%; bottom: 0; height: 0; padding-bottom: 70.3%; margin-bottom: -7%; pointer-events: none; z-index: 0; }
 .orbit-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .orb { fill: none; stroke: var(--gold); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
@@ -686,18 +652,14 @@ html:not(.fx) .scroll-cue { display: none; }
 .family .seed { fill: var(--gold-2); }
 .split-words .w { padding-top: .18em; margin-top: -.18em; }
 @media (max-height: 980px) and (min-width: 761px) { .scroll-cue { display: none; } }
-/* press: balance optical sizes of the different logos */
 .press-logos img[src*="huffpost"] { height: 17px; }
 .press-logos img[src*="dash-dolls"] { height: 46px; filter: grayscale(1) sepia(.4) hue-rotate(-30deg) saturate(.8) contrast(2.2) brightness(.75); opacity: .7; }
-/* animal-planet.webp is a transparent dark logo, so it takes the same tint as the others */
 .press-logos img[src*="animal-planet"] { height: 46px; }
-/* act markers: numeral inside the disc, label under it (no transform, so scroll animations cannot move it) */
 .act .mk { grid-row: 1; }
 .act p { display: block; position: relative; transform: none; align-self: center; padding-top: 104px; text-align: center; line-height: 14px; }
 .act p b { top: 45px; left: 50%; margin-left: -20px; width: 40px; text-align: center; line-height: 28px; }
 @media (max-width: 760px) { .act p { display: flex; padding-top: 0; } .act p b { margin: 0; width: auto; line-height: inherit; } }
 
-/* ===== Hero in the booklet-cover look: warm parchment light, candle glow, double gold frame ===== */
 .hero-stage {
   background:
     radial-gradient(ellipse 70% 55% at 50% 42%, #FDF6EE 0%, rgba(253, 246, 238, 0) 70%),
@@ -711,7 +673,6 @@ html:not(.fx) .scroll-cue { display: none; }
 }
 @media (max-width: 760px) { .hero-stage::after { inset: calc(var(--hh) + 6px) 8px 8px; outline-offset: 3px; } }
 
-/* ======================= BOOKLET: SALES PASS ======================= */
 .booklet-grid { align-items: start; }
 .bk-visual { position: sticky; top: calc(var(--hh) + 24px); }
 .bk-cover { width: min(400px, 80vw); aspect-ratio: auto; padding: 0; background: none; border-radius: 6px; overflow: hidden; display: block; box-shadow: 0 40px 60px -30px rgba(53, 16, 30, .8), 0 0 0 1px rgba(185, 138, 92, .5); }
@@ -748,7 +709,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .bk-price { padding: 20px 18px; }
 }
 
-/* Booklet nudge strips (after sections) */
 .bk-nudge { display: flex; align-items: center; gap: 18px; max-width: 860px; margin: 36px auto; padding: 16px 22px; position: relative; z-index: 3; border-radius: 18px; background: #FBF4F0; box-shadow: 0 20px 40px -24px rgba(53, 16, 30, .45), 0 0 0 1px rgba(185, 138, 92, .45); }
 .bk-nudge img { flex: 0 0 52px; width: 52px; height: auto; border-radius: 4px; box-shadow: 0 6px 12px -6px rgba(53, 16, 30, .6); }
 .bk-nudge p { flex: 1; font: italic 500 18px/1.35 var(--serif); color: var(--plum); }
@@ -760,7 +720,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .bk-nudge .btn { width: 100%; }
 }
 
-/* Sticky buy bar */
 .buybar { position: fixed; z-index: 90; left: 50%; bottom: 20px; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 12px; border-radius: 999px; background: rgba(251, 244, 240, .96); box-shadow: 0 18px 40px -18px rgba(53, 16, 30, .55), 0 0 0 1px rgba(185, 138, 92, .5); transform: translate(-50%, 140%); opacity: 0; visibility: hidden; transition: transform .45s var(--ease), opacity .3s, visibility 0s .45s; }
 .buybar.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .45s var(--ease), opacity .3s, visibility 0s; }
 .buybar img { width: 34px; height: auto; border-radius: 3px; }
@@ -773,7 +732,6 @@ html:not(.fx) .scroll-cue { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .buybar, .buybar.on { transition: none; } }
 @media (max-width: 900px) {
-  /* Phone order: cover, then copy + price, then the look-inside crops */
   .bk-visual { display: contents; }
   .booklet-grid { gap: 0; }
   .bk-cover { order: 1; justify-self: center; width: min(250px, 64vw); }
@@ -783,7 +741,6 @@ html:not(.fx) .scroll-cue { display: none; }
   .bk-peeks { order: 5; }
 }
 
-/* ===== v3: booklet first, 3D mockups, books + waitlist, products pages ===== */
 .bk-3d { display: block; width: min(540px, 86vw); margin: 0 auto; }
 .bk-3d img { width: 100%; }
 .bk-inside { margin-top: clamp(48px, 6vw, 90px); text-align: center; }
@@ -823,20 +780,15 @@ html:not(.fx) .scroll-cue { display: none; }
 .pp-buy2 .bk-price-row, .pp-buy2 .bk-buy { justify-content: center; }
 @media (max-width: 900px) { .pp-cols { grid-template-columns: 1fr; } }
 
-/* No sideways scroll on narrow phones (hero orbit art bleeds a few px past the edge).
-   clip (not hidden) on body, so body never becomes a scroll box and sticky columns keep working. */
 html, body { overflow-x: clip; }
 
-/* Homepage booklet block: the mockup column follows the copy on desktop. */
 .bk-home .bk-visual { align-self: start; position: sticky; top: calc(var(--hh) + 32px); }
 @media (max-width: 900px) { .bk-home .bk-visual { position: relative; top: auto; } }
 
-/* Be the Cause: quiet store links */
 .book-links { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
 .book-links .quiet { color: var(--ink-soft); text-decoration: underline; text-decoration-color: rgba(185, 138, 92, .6); text-underline-offset: 3px; }
 .book-links .quiet:hover { color: var(--plum); }
 
-/* Booklet page: compact buy block right under the headline (phones only) */
 .pp-quick { display: none; }
 @media (max-width: 900px) {
   .pp-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
@@ -844,15 +796,12 @@ html, body { overflow-x: clip; }
   .pp-hero .bk-3d { width: min(300px, 70vw); }
 }
 
-/* Mobile menu: fully opaque panel. The header's backdrop blur would make the fixed menu
-   size itself to the header, so drop the blur while the menu is open. */
 @media (max-width: 1400px) {
   .nav { background: #F6ECE8; }
   .on-dark .nav { background: #10080B; }
   .site-header:has(.nav.open) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* ======================= PRODUCT PAGE (booklet): buy box, gallery, blocks ======================= */
 .pd-hero { padding-top: calc(var(--hh) + clamp(20px, 4vw, 52px)); padding-bottom: clamp(56px, 7vw, 100px); }
 .pd-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .pd-gallery { position: sticky; top: calc(var(--hh) + 24px); min-width: 0; }
@@ -946,7 +895,6 @@ html, body { overflow-x: clip; }
   .pd-title { font-size: 30px; }
   .pd-price { margin-top: 12px; }
   .pd-price .bk-amount { font-size: 42px; }
-  /* Phones: price and button first, details after. */
   .pd-info .eyebrow { order: 1; } .pd-title { order: 2; } .pd-price { order: 3; } .pd-cta { order: 4; margin-top: 14px; }
   .pd-trust { order: 5; } .pd-benefits { order: 6; } .pd-sub { order: 7; margin-top: 18px; } .pd-anchor { order: 8; }
   .pd-chips { order: 9; } .pd-proof { order: 10; } .pd-press { order: 11; }
@@ -957,12 +905,10 @@ html, body { overflow-x: clip; }
   .pd-check .pg { flex-basis: 44px; }
 }
 
-/* Products page + homepage: the same trust row and benefits as the booklet page */
 .prod-feature .pd-benefits { margin-top: 18px; }
 .prod-feature .pd-trust, .bk-price .pd-trust { margin-top: 16px; }
 .pd-proof-line { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
 
-/* ---------- Multi-page: homepage teasers + new subpages ---------- */
 .tz-books { grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 3vw, 48px); }
 .tz-book { display: block; text-decoration: none; }
 .tz-book .book-3d { width: min(220px, 100%); margin-bottom: 12px; }
@@ -995,26 +941,18 @@ html, body { overflow-x: clip; }
 .dv-card .cta-row { margin-top: 20px; }
 .dv-note { max-width: 42.7em; margin: clamp(28px, 4vw, 44px) auto 0; text-align: center; font-size: 14.5px; color: var(--ink-soft); }
 
-/* =====================================================================
-   v4 polish: video, page transitions, section blends, layout, mobile
-   ===================================================================== */
-
-/* The hidden attribute always wins (the play overlay used display:grid, which kept it on screen). */
 [hidden] { display: none !important; }
 
-/* ---------- video: nothing heavy runs over a playing video ---------- */
 .video-shell video { cursor: pointer; }
 html.vplay .grain, html.vplay .cursor-light { visibility: hidden; }
 html.vplay .hero-stage *, html.vplay .meet * { animation-play-state: paused !important; }
 .video-cover { touch-action: manipulation; }
 
-/* ---------- page transitions ---------- */
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: .26s cubic-bezier(.4, 0, 1, 1) both vt-out; }
 ::view-transition-new(root) { animation: .42s cubic-bezier(0, 0, .2, 1) .04s both vt-in; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
-/* Fallback for browsers without cross-page transitions: fade in on arrival (always ends visible), fade out on leave. */
 html.vtf body { animation: vt-in .42s cubic-bezier(0, 0, .2, 1) both; }
 html.vtf.leaving body { opacity: 0; transition: opacity .22s ease-in; }
 @media (prefers-reduced-motion: reduce) {
@@ -1023,7 +961,6 @@ html.vtf.leaving body { opacity: 0; transition: opacity .22s ease-in; }
   html.vtf.leaving body { opacity: 1; transition: none; }
 }
 
-/* ---------- soft blends between section backgrounds (no hard colour edges) ---------- */
 .books { background: linear-gradient(#EAD3CC, rgba(247, 238, 234, 0) 110px), linear-gradient(180deg, #F7EEEA, var(--paper)); }
 .page-hero + .books { background: linear-gradient(180deg, var(--cream), #F7EEEA 120px, var(--paper)); }
 .press { background: linear-gradient(var(--paper), #E9D6CF 34px, var(--cream) 70%); }
@@ -1037,7 +974,6 @@ html.vtf.leaving body { opacity: 0; transition: opacity .22s ease-in; }
 .pd-author + .booklet { background: linear-gradient(var(--plum), rgba(79, 26, 44, 0) 90px), radial-gradient(ellipse 60% 70% at 25% 50%, #F6E6E0 0%, #EAD3CC 75%); }
 .booklet + .pd-cross { background: linear-gradient(#EAD3CC, var(--paper) 110px); }
 
-/* ---------- chapter titles: gold text is clipped to its box, so it must fit ---------- */
 .ch-title { font-size: clamp(44px, 6.1vw, 88px); }
 .ch-title.ch-long { font-size: clamp(30px, 4.3vw, 58px); }
 @media (max-width: 760px) {
@@ -1045,12 +981,10 @@ html.vtf.leaving body { opacity: 0; transition: opacity .22s ease-in; }
   .ch-title.ch-long { font-size: calc((100vw - 48px) / 9.6); }
 }
 
-/* ---------- type: no orphans, no ugly wraps ---------- */
 h1, h2, h3, .h2, .h3, .gate-title, .pd-title { text-wrap: balance; }
 p, li, blockquote, figcaption { text-wrap: pretty; }
 .btn { white-space: nowrap; }
 
-/* ---------- buy bar: never wraps, respects the home-indicator area ---------- */
 .buybar .btn { flex: none; }
 .buybar p { min-width: 0; }
 .buybar p span { overflow: hidden; text-overflow: ellipsis; }
@@ -1066,14 +1000,11 @@ p, li, blockquote, figcaption { text-wrap: pretty; }
 .site-header { padding-left: max(clamp(16px, 3vw, 36px), env(safe-area-inset-left)); padding-right: max(clamp(16px, 3vw, 36px), env(safe-area-inset-right)); }
 .wrap { padding-left: max(var(--gut), env(safe-area-inset-left)); padding-right: max(var(--gut), env(safe-area-inset-right)); }
 
-/* Hero title on phones: "Narcissistic Abuse" stays on one line (no lonely last word). */
 @media (max-width: 760px) { .hero-title { font-size: clamp(28px, 8.2vw, 44px); } }
 @media (min-width: 360px) and (max-width: 760px) { .hero-title .ht-l { white-space: nowrap; } }
 
-/* ---------- ?hero=tight (copy test, same design) ---------- */
 html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
 
-/* ---------- tap targets: 44px minimum on touch screens ---------- */
 @media (pointer: coarse), (max-width: 900px) {
   .btn-sm { min-height: 44px; }
   input, select, .wl-row input { min-height: 44px; }
@@ -1083,17 +1014,13 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
   a.inline:not(p a, li a), .sign .inline { display: inline-flex; align-items: center; min-height: 44px; }
   .link-btn { min-height: 44px; }
   .nav-toggle { width: 46px; height: 46px; }
-  /* Mind-map nodes are small circles on phones: an invisible ring makes each one easy to hit. */
   .mm-nodes button::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
 }
 
-/* Brand link: full 44px tap height. */
 .brand { min-height: 44px; }
 
-/* ---------- end-of-video gate: solid, always fits inside the 16:9 frame ---------- */
 .video-gate { z-index: 3; gap: 6px; background: radial-gradient(ellipse 90% 80% at 50% 35%, #3a1524 0%, #240c14 60%, #1a0810 100%); }
-.gate-form .btn { gap: .3em; } /* one word space between "Watch" and "the full introduction" */
-.gate-ok { position: absolute; left: 50%; top: 12px; z-index: 4; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(26, 8, 16, .92); color: var(--gold-2); font: 600 11px var(--caps); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .6s ease; }
+.gate-form .btn { gap: .3em; } .gate-ok { position: absolute; left: 50%; top: 12px; z-index: 4; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(26, 8, 16, .92); color: var(--gold-2); font: 600 11px var(--caps); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .6s ease; }
 .gate-ok.out { opacity: 0; }
 @media (max-width: 560px), (max-height: 500px) {
   .video-gate { gap: 4px; padding: 10px 14px; }
@@ -1104,11 +1031,9 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
   .gate-replay { position: absolute; top: 0; right: 6px; font-size: 12px; }
 }
 
-/* v4 r2: on phones a short buy button sits right under the booklet headline, so it is above the fold after the top CTA */
 .bk-quick { display: none; }
 @media (max-width: 900px) { .bk-quick { display: block; margin-top: 16px; } .bk-quick .btn { min-height: 48px; } }
 
-/* ======================= Judy 11-26: chocolate-mauve banner + her PHC logo, video program up front ======================= */
 :root { --mauve: #5A3943; --mauve-2: #74505C; }
 .site-header, .site-header.is-solid, .site-header.on-dark, .site-header.on-dark.is-solid {
   background: linear-gradient(180deg, var(--mauve-2), var(--mauve)); color: #F7EDE9;
@@ -1144,10 +1069,6 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
 }
 @media (min-width: 761px) and (max-width: 1400px) { .site-header .brand-text b { font-size: 15px; } .site-header .brand-text small { font-size: 13.5px; } .brand-logo { width: 44px; height: 44px; } }
 
-/* ======================= v5 (Judy 11-26): her original Psychological Healing Center banner, chocolate mauve, $497 up front =======================
-   Banner wording, type and the copper three-circle mark follow her live psychologicalhealingcenter.com banner
-   (chocolate #3E2723 there, shifted toward mauve here as she asked). The header keeps one fixed height per breakpoint (--hh),
-   so the hero, sticky blocks and anchor offsets follow it. */
 :root { --hh: 150px; --choc-1: #5D3B43; --choc-2: #47292F; --hb-row2: 48px; }
 .site-header.hb5, .site-header.hb5.is-solid, .site-header.hb5.on-dark, .site-header.hb5.on-dark.is-solid {
   background: linear-gradient(180deg, var(--choc-1) 0%, var(--choc-2) 100%); color: #F7EDE9;
@@ -1157,8 +1078,7 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
 }
 .hb5::before { content: ""; position: absolute; left: 0; right: 0; bottom: var(--hb-row2); height: 1px; background: linear-gradient(90deg, transparent, rgba(227, 190, 143, .45) 20%, rgba(227, 190, 143, .45) 80%, transparent); pointer-events: none; }
 .hb5 .brand, .hb5.on-dark .brand { grid-column: 1 / -1; grid-row: 1; justify-self: center; display: flex; align-items: center; gap: 16px; color: #FBF3EF; min-height: 0; }
-.hb5 .brand::after { content: ""; flex: none; width: 52px; } /* balances the logo, so the words sit on the page's centre line */
-.hb5 .brand-logo { flex: none; width: 52px; height: auto; aspect-ratio: 100 / 90; transform: rotate(180deg); filter: drop-shadow(0 0 12px rgba(245, 230, 211, .45)); }
+.hb5 .brand::after { content: ""; flex: none; width: 52px; } .hb5 .brand-logo { flex: none; width: 52px; height: auto; aspect-ratio: 100 / 90; transform: rotate(180deg); filter: drop-shadow(0 0 12px rgba(245, 230, 211, .45)); }
 .hb5 .brand-text { align-items: center; text-align: center; line-height: 1.1; }
 .site-header.hb5 .brand-text b {
   font: 500 38px/1.05 var(--serif); letter-spacing: .05em; text-transform: none; white-space: nowrap; color: #E9D5AE;
@@ -1177,7 +1097,6 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
 .hdr-buy .hb-p { display: inline-grid; place-items: center; min-width: 52px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--plum); color: #F8E7C9; font: 700 14px var(--sans); }
 .hdr-buy:hover { background: linear-gradient(180deg, #FFF0D6, #EBC796); }
 .hdr-buy:focus-visible { outline: 2px solid #F8E7C9; outline-offset: 3px; }
-/* hero: the $497 program is the main button now */
 .hero-cta .hero-buy { font-weight: 700; }
 
 @media (min-width: 1401px) {
@@ -1212,9 +1131,6 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
   .hb5 .hdr-buy { font-size: 14px; padding-left: 14px; }
 }
 
-/* ======================= v5: soft hero -> booklet transition =======================
-   The stage grows to fit its content (the note pill was cut off by the 100vh box), keeps room at the bottom,
-   and a tall fade melts the art, the silk and the gold frame into the booklet's dusty pink. No hard line. */
 .hero-stage { height: auto; min-height: 100vh; min-height: max(620px, 100svh); }
 .hero-inner { height: auto; padding-bottom: clamp(150px, 17vh, 220px); }
 .hero-stage::before {
@@ -1227,7 +1143,6 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
 }
 @media (max-width: 760px) {
   .hero-inner { padding-bottom: 110px; }
-  /* phones: the woman sits low in the frame, so the fade stays short and she keeps her full colour above it */
   .hero-stage::before { height: 120px; }
   .hero-canvas, .hero-woman, .hero-stage::after {
     -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 110px), transparent calc(100% - 6px));
@@ -1235,7 +1150,6 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
   }
 }
 
-/* 11-27 Judy: "Healing Narcissistic Wounds" is the main title; her real PHC logo sits with the umbrella line */
 .hb5 .brand::after { content: none; }
 .site-header.hb5 .brand-text b { font-size: 42px; }
 .hb5 .brand-umb + .brand-by { margin-top: 3px; }
@@ -1259,8 +1173,6 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
   .site-header.hb5 .brand-text small.brand-umb { font-size: 9.5px; letter-spacing: .1em; }
 }
 
-/* 11-27 21:3x Judy's layout (her phone sketch): centred stack = PHC logo -> "Psychological Healing Center" small ->
-   "Healing Narcissistic Abuse" big -> "The Abuse of Apathy and Manipulation" small. Header grows to fit. */
 :root { --hh: 212px; }
 @media (max-width: 1400px) { :root { --hh: 198px; } }
 @media (max-width: 760px) { :root { --hh: 176px; } }
@@ -1282,9 +1194,6 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
 }
 @media (max-width: 380px) { .hb5 .hj .brand-tag { font-size: 12.5px; } }
 
-/* 11-27 SIMAS: the whole hero (title, video, both buttons, the book line) fits one screen, no scrolling.
-   The eyebrow, the sub line and the "Trapped..." pill above the video are cut; the gaps are tighter
-   and the video takes the height that is left under the header. */
 .hero-eyebrow, .hero-sub, .teaser .hook { display: none; }
 .hero-inner { padding-top: calc(var(--hh) + 2vh); }
 .teaser { margin-top: 2vh; width: min(640px, 46vw, calc((100svh - var(--hh) - 330px) * 1.7778)); }
@@ -1301,8 +1210,6 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
   .hero-cta { margin-top: 12px; }
 }
 
-/* 11-28 JUDY (Benas call): header bigger, her credentials line back under the title, text a bit bigger.
-   Now on all screens (Judy A02-05). */
 @media all {
   :root { --hh: 244px; }
   .hb5 .hj .brand-phc { width: 52px; height: 52px; margin-bottom: 7px; }
@@ -1335,12 +1242,10 @@ html.hero-tight .hero-bk, html.hero-tight .hook { display: none; }
 body { font-size: 18px; }
 .lead { font-size: clamp(18px, 1.45vw, 20.5px); }
 
-/* 11-28 JUDY: typewriter intro line (chapters film) */
 .ch-big.ch-type .tw-past, .ch-big.ch-type .tw-dots { color: #CDBB8A; text-shadow: 0 0 18px rgba(205, 187, 138, .28); }
 .ch-big.ch-type .tw-future { color: #FFFFFF; text-shadow: 0 0 26px rgba(255, 255, 255, .55), 0 0 60px rgba(227, 190, 143, .3); }
 .ch-big.ch-type .tw-c.off { visibility: hidden; }
 
-/* ---------- 11-28 JUDY item 12: Reclaim yourself (BIG I -> little i -> BIG I) ---------- */
 .reclaim { position: relative; height: 260vh; background: radial-gradient(120% 80% at 70% 40%, #3a1a24 0%, var(--night-2) 55%, var(--night) 100%); color: var(--cream); }
 .rcl-stage { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; padding: var(--hh) 0 24px; display: flex; align-items: center; overflow: hidden; }
 .rcl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; width: 100%; }
@@ -1370,7 +1275,6 @@ body { font-size: 18px; }
   .rcl-lines .rl { grid-area: auto; opacity: 1 !important; margin-bottom: 10px; }
 }
 
-/* ---------- 11-28 JUDY item 14: Google reviews ---------- */
 .greviews { padding: clamp(40px, 6vw, 72px) 0; background: var(--paper-2); text-align: center; }
 .gr-score { font: 600 13px var(--caps); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
 .gr-score b { font: 600 22px var(--serif); color: var(--plum); margin: 0 6px; letter-spacing: 0; }
@@ -1381,7 +1285,6 @@ body { font-size: 18px; }
 .gr-card figcaption { font-size: 14.5px; color: var(--gold-ink); }
 @media (max-width: 760px) { .gr-grid { grid-template-columns: 1fr; } }
 
-/* ---------- 11-28 JUDY item 18: holiday badge on the $497 button ---------- */
 .holiday { margin: -8px 0 18px; padding: 14px 16px; border-radius: 14px; background: linear-gradient(135deg, rgba(240, 211, 166, .55), rgba(185, 138, 92, .22)); border: 1px solid rgba(185, 138, 92, .45); }
 .hol-tag { margin: 0 0 4px; font: 600 11px var(--caps); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink); }
 .hol-main { margin: 0; font: 600 16px/1.35 var(--serif); color: var(--plum); }
@@ -1389,7 +1292,6 @@ body { font-size: 18px; }
 .hol-sub { margin: 4px 0 0; font-size: 13px; color: var(--ink-soft); }
 .rcl-note.holiday { margin: 10px 0 0; padding: 0; background: none; border: 0; color: var(--gold-2); }
 .holiday.is-over, .hol-badge.is-over { display: none; }
-/* ---------- 11-28 JUDY item 19: bundle card ---------- */
 .bundle-card { margin-top: 18px; padding: 20px 22px; border-radius: 18px; border: 1px dashed rgba(185, 138, 92, .6); background: #fff; }
 .bc-tag { margin: 0 0 6px; font: 600 11px var(--caps); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink); }
 .bc-title { margin: 0 0 8px; font: 600 18px/1.3 var(--serif); color: var(--plum); }
@@ -1397,20 +1299,17 @@ body { font-size: 18px; }
 .bc-price s { font-weight: 400; color: var(--ink-soft); margin-right: 6px; }
 .bc-btn { border: 1.5px solid var(--plum); color: var(--plum); background: transparent; }
 
-/* 11-28 JUDY item 17: open journal that keeps turning, offer on top */
 .flipsec { text-align: center; }
 .flipsec .h2 { margin-bottom: clamp(28px, 4vw, 48px); }
 .flipbook { position: relative; width: min(100%, 980px); margin: 0 auto; perspective: 2600px; }
 .fb-book { position: relative; aspect-ratio: 1440 / 932; transform: rotateX(8deg); transform-style: preserve-3d; }
 .fb-book::before { content: ""; position: absolute; inset: 6% 2% -5% 2%; border-radius: 8px; background: rgba(40, 12, 22, .45); filter: blur(26px); transform: translateZ(-2px); }
-/* page-edge stack under each side */
 .fb-book::after { content: ""; position: absolute; inset: 0 -6px -7px -6px; border-radius: 6px; background: repeating-linear-gradient(180deg, #efe4dc 0 1px, #d9c9bf 1px 2px); z-index: 0; }
 .fb-page, .fb-leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; }
 .fb-left { left: 0; border-radius: 6px 0 0 6px; overflow: hidden; }
 .fb-right { right: 0; border-radius: 0 6px 6px 0; overflow: hidden; }
 .fb-page img, .fb-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fb-page img, .fb-face img { filter: blur(2.5px); } /* sneak peek of paid pages (Simas 11-28) */
-.fb-left::after, .fb-right::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.fb-page img, .fb-face img { filter: blur(2.5px); } .fb-left::after, .fb-right::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .fb-left::after { background: linear-gradient(90deg, rgba(0,0,0,.08) 0, rgba(0,0,0,0) 70%, rgba(0,0,0,.22) 96%, rgba(0,0,0,.35)); }
 .fb-right::after { background: linear-gradient(270deg, rgba(0,0,0,.08) 0, rgba(0,0,0,0) 70%, rgba(0,0,0,.22) 96%, rgba(0,0,0,.35)); }
 .fb-spine { position: absolute; top: 0; bottom: 0; left: 50%; width: 4%; transform: translateX(-50%); z-index: 4; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(0,0,0,.28) 45%, rgba(0,0,0,.28) 55%, transparent); }
@@ -1435,13 +1334,8 @@ body { font-size: 18px; }
 @media (max-width: 640px) { .fb-book { transform: none; } .fb-offer { margin-top: -10%; } }
 @media (prefers-reduced-motion: reduce) { .fb-leaf.is-turning, .fb-leaf.is-turning .fb-shade { animation: none; } }
 .pg-cover-solo { position: relative; width: min(100%, 460px); margin: 0 auto; display: block; border-radius: 10px; box-shadow: 0 30px 60px -28px rgba(79, 26, 44, .55); }
-/* A08 holiday badge on $497 buttons (Judy call 11-27) */
 .hol-badge { display: inline-block; margin-left: .6em; padding: .15em .55em; border-radius: 999px; background: #E9C77B; color: #3A1F26; font-size: .78em; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 @media (max-width: 760px) { .hol-badge { display: block; margin: .35em auto 0; width: max-content; } }
-.fb-page img.is-cover, .fb-face img.is-cover { filter: none; } /* A25 cover stays sharp */
-.fb-offer { transition: opacity .8s ease, transform .8s ease; }
-.fb-offer.fb-wait { opacity: 0; transform: translateY(24px); pointer-events: none; } /* A26 */
-
-/* 12-01 (call 11-29 h): real typewriter font for "Encode past · Decode present · Recode future" */
-@font-face{font-family:"Special Elite";src:url("../fonts/specialelite.woff2") format("woff2");font-display:swap}
+.fb-page img.is-cover, .fb-face img.is-cover { filter: none; } .fb-offer { transition: opacity .8s ease, transform .8s ease; }
+.fb-offer.fb-wait { opacity: 0; transform: translateY(24px); pointer-events: none; } @font-face{font-family:"Special Elite";src:url("../fonts/specialelite.woff2") format("woff2");font-display:swap}
 .typewriter{font-family:"Special Elite","American Typewriter","Courier New",Courier,monospace;letter-spacing:.04em;font-size:clamp(17px,1.6vw,22px);margin:14px 0 0}
