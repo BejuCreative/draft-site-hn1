@@ -245,8 +245,10 @@
        .fromTo('.rcl-lines .rl-2', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.25)
        .to('.rcl-small', { opacity: 0, scale: 0.7, duration: 0.15 }, 0.6)
        .fromTo('.rcl-big', { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'power2.out', immediateRender: false }, 0.6)
-       .to('.rcl-lines .rl-2', { opacity: 0, y: -10, duration: 0.1 }, 0.6)
-       .fromTo('.rcl-lines .rl-3', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.7)
+       .to('.rcl-lines .rl-2', { opacity: 0, y: -10, duration: 0.1 }, 0.4)
+       .fromTo('.rcl-lines .rl-3', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.45)
+       .to('.rcl-lines .rl-3', { opacity: 0, y: -10, duration: 0.1 }, 0.62)
+       .fromTo('.rcl-lines .rl-4', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.72)
        .to({}, { duration: 0.1 }, 0.9);
   }
 

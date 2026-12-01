@@ -1353,7 +1353,7 @@ body { font-size: 18px; }
 .rcl-lines { display: grid; margin: 22px 0 30px; min-height: 4.4em; font: italic 500 clamp(22px, 2.1vw, 30px)/1.35 var(--serif); }
 .rcl-lines .rl { grid-area: 1 / 1; }
 .rcl-lines b { font-style: normal; font-weight: 600; color: var(--gold-2); }
-.rcl-lines .rl-2, .rcl-lines .rl-3 { opacity: 0; }
+.rcl-lines .rl-2, .rcl-lines .rl-3, .rcl-lines .rl-4 { opacity: 0; }
 .btn-gold { background: linear-gradient(135deg, #F0D3A6, #B98A5C); color: var(--plum); border: 0; }
 .rcl-note { margin-top: 14px; font-size: 14px; color: rgba(243, 231, 227, .7); }
 @media (max-width: 900px) {
@@ -1441,3 +1441,7 @@ body { font-size: 18px; }
 .fb-page img.is-cover, .fb-face img.is-cover { filter: none; } /* A25 cover stays sharp */
 .fb-offer { transition: opacity .8s ease, transform .8s ease; }
 .fb-offer.fb-wait { opacity: 0; transform: translateY(24px); pointer-events: none; } /* A26 */
+
+/* 12-01 (call 11-29 h): real typewriter font for "Encode past · Decode present · Recode future" */
+@font-face{font-family:"Special Elite";src:url("../fonts/specialelite.woff2") format("woff2");font-display:swap}
+.typewriter{font-family:"Special Elite","American Typewriter","Courier New",Courier,monospace;letter-spacing:.04em;font-size:clamp(17px,1.6vw,22px);margin:14px 0 0}
