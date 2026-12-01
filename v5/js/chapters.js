@@ -4,7 +4,7 @@
   'use strict';
   var NS = window.HNW = window.HNW || {};
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
-  var ACTS = ['Encode your past', 'Decode your present', 'Recode your future'];
+  var ACTS = ['Encode past', 'Decode present', 'Recode future'];
   var TAU = Math.PI * 2;
 
   var canvas, ctx, W, H, dpr, phone, cx, cy, R, parts = [], sprites = [], visible = false;
@@ -212,19 +212,6 @@
         /* v4 r2: the outro stays on the dark layer until the pin ends; then the dark block scrolls away
            like any section, straight into the next one (no fade-out tail, no empty screen) */
         .set({}, {}, oS + 1.0);
-      /* Judy 12-02: the film is the tunnel. Stations I-VI fall into the dark and crack, VII-IX rise into the light. */
-      var fall = document.getElementById('chFall'), lite = document.getElementById('chLight'), cr = document.getElementById('chCracks');
-      if (fall && cr) {
-        var sVI = starts[5] + 0.8, sVII = starts[6];
-        tl.fromTo(fall, { opacity: 0 }, { opacity: 0.85, duration: sVI - starts[0], ease: 'power1.in' }, starts[0])
-          .fromTo(canvas, { scale: 1 }, { scale: 1.35, duration: sVI - starts[0], ease: 'power1.in' }, starts[0])
-          .fromTo(cr.querySelectorAll('path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: sVI - starts[1], stagger: 0.3, ease: 'none' }, starts[1])
-          .to(fall, { opacity: 0, duration: 0.7, ease: 'power2.out' }, sVII - 0.2)
-          .to(canvas, { scale: 1, duration: 0.7, ease: 'power2.out' }, sVII - 0.2)
-          .to(cr, { opacity: 0, duration: 0.6 }, sVII - 0.1)
-          .fromTo(lite, { opacity: 0 }, { opacity: 1, duration: 0.5 }, sVII - 0.3)
-          .to(lite, { opacity: 0.35, duration: 1.2 }, sVII + 0.4);
-      }
       var total = tl.duration();
 
       ScrollTrigger.create({

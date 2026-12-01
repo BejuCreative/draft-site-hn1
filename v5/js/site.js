@@ -239,22 +239,16 @@
   
   if (motion && document.getElementById('reclaim')) {
     var rtl = gsap.timeline({ scrollTrigger: { trigger: '#reclaim', start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
-    /* the light at the end of the tunnel: arrive dark and cracked, break through, the BIG I returns */
-    rtl.set('.rcl-big', { opacity: 0, scale: 0.55 }, 0)
-       .set('.rcl-small', { opacity: 1, scale: 0.5, y: 18 }, 0)
-       .set('.rcl-cracks', { scale: 0.5, y: 18 }, 0)
-       .set('.rcl-cracks path', { strokeDashoffset: 0, opacity: 1 }, 0)
-       .set('.rcl-dark', { opacity: 0.85 }, 0)
-       .set('.rcl-tunnel', { opacity: 0.7, scale: 2 }, 0)
-       .fromTo('.rcl-burst', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.2)
-       .to('.rcl-dark', { opacity: 0, duration: 0.25 }, 0.3)
-       .to('.rcl-tunnel', { opacity: 0, duration: 0.25 }, 0.3)
-       .to('.rcl-cracks path', { opacity: 0, duration: 0.15 }, 0.35)
-       .to('.rcl-small', { opacity: 0, duration: 0.12 }, 0.4)
-       .to('.rcl-big', { scale: 1, opacity: 1, duration: 0.25, ease: 'power2.out' }, 0.42)
-       .to('.rcl-burst', { opacity: 0.35, duration: 0.2 }, 0.6)
-       .to('.rcl-lines .rl-1', { opacity: 0, y: -12, duration: 0.08 }, 0.5)
-       .fromTo('.rcl-lines .rl-2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.08 }, 0.55)
+    rtl.to('.rcl-big', { scale: 0.5, opacity: 0, duration: 0.3, ease: 'power1.in' }, 0.1)
+       .fromTo('.rcl-small', { scale: 0.5, opacity: 0 }, { scale: 0.62, opacity: 1, duration: 0.2 }, 0.25)
+       .to('.rcl-lines .rl-1', { opacity: 0, y: -10, duration: 0.1 }, 0.15)
+       .fromTo('.rcl-lines .rl-2', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.25)
+       .to('.rcl-small', { opacity: 0, scale: 0.7, duration: 0.15 }, 0.6)
+       .fromTo('.rcl-big', { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'power2.out', immediateRender: false }, 0.6)
+       .to('.rcl-lines .rl-2', { opacity: 0, y: -10, duration: 0.1 }, 0.4)
+       .fromTo('.rcl-lines .rl-3', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.45)
+       .to('.rcl-lines .rl-3', { opacity: 0, y: -10, duration: 0.1 }, 0.62)
+       .fromTo('.rcl-lines .rl-4', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.72)
        .to({}, { duration: 0.1 }, 0.9);
   }
 
@@ -310,7 +304,7 @@
     ['Healing', 'A new healthy and sustainable blueprint emerges.', 'mm-healing', 'a golden rising helix'],
     ['Unity', 'Healing individually begets healing globally.', 'mm-unity', 'the earth inside rings of light']
   ];
-  var ACT = ['I · Encode your past', 'II · Decode your present', 'III · Recode your future'];
+  var ACT = ['I · Encode past', 'II · Decode present', 'III · Recode future'];
   var mmBtns = $$('#mmNodes button'), dots = $$('.mm-dots i'), mmCur = 0, mmTimer = null, mmTouched = false;
   function mmSet(i, fromUser) {
     if (fromUser) { mmTouched = true; clearInterval(mmTimer); }
