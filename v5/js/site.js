@@ -239,17 +239,28 @@
   
   if (motion && document.getElementById('reclaim')) {
     var rtl = gsap.timeline({ scrollTrigger: { trigger: '#reclaim', start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
-    rtl.to('.rcl-big', { scale: 0.5, opacity: 0, duration: 0.3, ease: 'power1.in' }, 0.1)
-       .fromTo('.rcl-small', { scale: 0.5, opacity: 0 }, { scale: 0.62, opacity: 1, duration: 0.2 }, 0.25)
-       .to('.rcl-lines .rl-1', { opacity: 0, y: -10, duration: 0.1 }, 0.15)
-       .fromTo('.rcl-lines .rl-2', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.25)
-       .to('.rcl-small', { opacity: 0, scale: 0.7, duration: 0.15 }, 0.6)
-       .fromTo('.rcl-big', { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'power2.out', immediateRender: false }, 0.6)
-       .to('.rcl-lines .rl-2', { opacity: 0, y: -10, duration: 0.1 }, 0.4)
-       .fromTo('.rcl-lines .rl-3', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.45)
-       .to('.rcl-lines .rl-3', { opacity: 0, y: -10, duration: 0.1 }, 0.62)
-       .fromTo('.rcl-lines .rl-4', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.72)
-       .to({}, { duration: 0.1 }, 0.9);
+    /* 7 panels, The Eclipsed Self: fall down the tunnel (darker, more cracked), break through, into the light */
+    var B = [[1, 0, 0.1], [2, 0.12, 0.22], [3, 0.24, 0.34], [4, 0.36, 0.46], [5, 0.48, 0.58], [6, 0.6, 0.72], [7, 0.76, 1]];
+    B.forEach(function (bt) {
+      var sel = '.rcl-lines .rl-' + bt[0];
+      if (bt[0] > 1) rtl.fromTo(sel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.03 }, bt[1]);
+      if (bt[0] < 7) rtl.to(sel, { opacity: 0, y: -12, duration: 0.03 }, bt[2]);
+    });
+    rtl.to('.rcl-big', { scale: 0.5, opacity: 0, duration: 0.1, ease: 'power1.in' }, 0.1)
+       .fromTo('.rcl-small', { scale: 0.62, opacity: 0, y: 0 }, { scale: 0.62, opacity: 1, duration: 0.06 }, 0.13)
+       .to('.rcl-small', { scale: 0.42, y: 26, duration: 0.5, ease: 'none' }, 0.18)
+       .fromTo('.rcl-cracks', { scale: 0.62, y: 0 }, { scale: 0.42, y: 26, duration: 0.5, ease: 'none', immediateRender: false }, 0.18)
+       .fromTo('.rcl-tunnel', { opacity: 0, scale: 0.7 }, { opacity: 0.9, scale: 2.4, duration: 0.6, ease: 'none' }, 0.12)
+       .fromTo('.rcl-dark', { opacity: 0 }, { opacity: 0.85, duration: 0.5, ease: 'none' }, 0.14)
+       .to('.rcl-cracks path', { strokeDashoffset: 0, duration: 0.36, stagger: 0.03, ease: 'none' }, 0.25)
+       .fromTo('.rcl-burst', { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.64)
+       .to('.rcl-dark', { opacity: 0, duration: 0.12 }, 0.72)
+       .to('.rcl-tunnel', { opacity: 0, duration: 0.12 }, 0.72)
+       .to('.rcl-small', { opacity: 0, duration: 0.06 }, 0.74)
+       .to('.rcl-cracks path', { opacity: 0, duration: 0.08 }, 0.78)
+       .fromTo('.rcl-big', { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: 'power2.out', immediateRender: false }, 0.75)
+       .to('.rcl-burst', { opacity: 0.35, duration: 0.15 }, 0.82)
+       .to({}, { duration: 0.05 }, 0.95);
   }
 
   /* ---------- journey road ---------- */
