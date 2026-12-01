@@ -126,7 +126,7 @@
       "name": "Healing from Narcissistic Abuse",
       "description": "A self-guided program: Dr. Judy's video teachings, the guided Healing from Narcissistic Abuse dossier and the book Be the Cause: Healing Human Disconnect.",
       "url": "https://www.healingnarcissisticwounds.com/program/",
-      "image": "https://www.healingnarcissisticwounds.com/img/dossier-hnw.webp",
+      "image": "https://www.healingnarcissisticwounds.com/img/journal-cover.webp",
       "provider": {
         "@type": "Person",
         "@id": "https://www.healingnarcissisticwounds.com/#judy-rosenberg",
@@ -148,8 +148,8 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="buybar" id="buyBar" role="region" aria-label="Get the video program">
-  <img src="img/dossier-hnw.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+<div class="buybar" id="buyBar" role="region" aria-label="Get the video program" data-anchor=".intro-strip">
+  <img src="img/journal-cover.webp" width="640" height="828" alt="" loading="lazy" decoding="async">
   <p><b>The video program &middot; $497</b><span>Healing from Narcissistic Abuse</span></p>
   <a class="btn btn-plum btn-sm" href="https://www.healingnarcissisticwounds.com/authorize-checkout?program=narcissistic">Get it &middot; $497</a>
 </div>
@@ -237,8 +237,8 @@
       </figure>
 
       <div class="hero-cta" data-hx="cta">
-        <a class="btn btn-plum magnetic hero-buy" href="https://www.healingnarcissisticwounds.com/authorize-checkout?program=narcissistic"><span class="dot" aria-hidden="true"></span>Get the video program &middot; $497<span class="hol-badge" data-until="2027-01-01T08:00:00Z">+ Free 30-min session</span></a>
-        <a class="btn btn-ghost magnetic" href="#booklet" data-buy data-tight="Booklet &middot; $9.99">Or start with the booklet &middot; $9.99</a>
+        <a class="btn btn-plum magnetic hero-buy" href="#program"><span class="dot" aria-hidden="true"></span>See the video program<span class="hol-badge" data-until="2027-01-01T08:00:00Z">+ Free 30-min session</span></a>
+        <a class="btn btn-ghost magnetic" href="#booklet" data-buy data-tight="The booklet">Or start with the booklet</a>
       </div>
       <p class="hero-bk" data-hx="cta">Healing from Narcissistic Abuse: Dr. Judy's video teachings, the 72-page journal and her book. <a class="inline" href="#program">See what's inside</a></p>
 
@@ -257,6 +257,16 @@
     /* ?hero=tight: swap in the shorter lines before first paint. The live copy stays the default. */
     if (document.documentElement.classList.contains('hero-tight')) Array.prototype.forEach.call(document.querySelectorAll('#top [data-tight]'), function (el) { el.textContent = el.getAttribute('data-tight'); });
   </script>
+</section>
+<section class="intro-strip" aria-label="About Dr. Judy">
+  <div class="wrap is-in">
+    <img class="is-photo" src="img/judy-portrait.webp" width="160" height="160" alt="Dr. Judy Rosenberg" loading="lazy" decoding="async">
+    <div class="is-copy">
+      <p class="is-name">Dr. Judy Rosenberg <span>Licensed Clinical Psychologist &middot; PSY14817</span></p>
+      <p class="is-line">For more than 30 years she has helped people heal at the root. She founded the Psychological Healing Center and created the Be the Cause<sup>&reg;</sup> Mind Map System.</p>
+      <a class="inline" href="about/">About Dr. Judy &rarr;</a>
+    </div>
+  </div>
 </section>
 
 <section class="sec booklet bk-home" id="booklet" aria-labelledby="bk-title">
@@ -305,7 +315,7 @@
 </section>
 
 <aside class="bk-nudge vp-nudge rv" aria-label="The video program">
-  <img src="img/dossier-hnw.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+  <img src="img/journal-cover.webp" width="640" height="828" alt="" loading="lazy" decoding="async">
   <p><b>Ready to go deeper? The video program.</b>Healing from Narcissistic Abuse: Dr. Judy's video teachings, the 72-page journal and her book.</p>
   <a class="btn btn-plum btn-sm magnetic" href="https://www.healingnarcissisticwounds.com/authorize-checkout?program=narcissistic">Get the video program &middot; $497<span class="hol-badge" data-until="2027-01-01T08:00:00Z">+ Free 30-min session</span></a>
 </aside>
@@ -444,6 +454,7 @@
           <li class="act"><span class="mk" aria-hidden="true"></span><p><b>I</b> Into the dark</p></li>
           <li class="beat lit"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>BIG I &middot; full potential</h3><p>&ldquo;You entered this world whole and complete.&rdquo;</p></div></li>
           <li class="beat d1"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>The hole in the soul</h3><p>Down, down, down. &ldquo;Abuse doesn&rsquo;t just hurt. It diminishes the self.&rdquo;</p></div></li>
+          <li class="beat d1 gps"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Your wounds have a GPS</h3><p>&ldquo;One wound finds the other wound and brings it together, so they can work it out or detonate.&rdquo;</p></div></li>
           <li class="beat d2"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>The hijack</h3><p>&ldquo;The narcissist hijacks you.&rdquo;</p></div></li>
           <li class="beat d3 cr"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Cracked lens perception</h3><p>&ldquo;It cracks your lens of perception on yourself and other people.&rdquo;</p></div></li>
           <li class="beat d4 cr"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Horrible beliefs</h3><p>&ldquo;I&rsquo;m not enough. I don&rsquo;t matter. I&rsquo;m not lovable. I&rsquo;m invisible.&rdquo;</p></div></li>
@@ -451,10 +462,10 @@
           <li class="act"><span class="mk" aria-hidden="true"></span><p><b>II</b> The turn</p></li>
           <li class="beat d5"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>The precipice</h3><p>&ldquo;Here&rsquo;s the precipice where you make a choice.&rdquo;</p></div></li>
           <li class="beat d4"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Freud&rsquo;s aha</h3><p>&ldquo;Recognize the trauma. Repeat, or break through.&rdquo;</p></div></li>
-          <li class="beat d3"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Breakdown &rarr; Breakthrough</h3><p>&ldquo;Don&rsquo;t break down, break through.&rdquo; They&rsquo;re coming out of the spiderweb.</p></div></li>
+          <li class="beat d3"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Breakdown &rarr; Breakthrough</h3><p>&ldquo;Don&rsquo;t break down, break through.&rdquo;</p></div></li>
           <li class="act"><span class="mk" aria-hidden="true"></span><p><b>III</b> Into the light</p></li>
           <li class="beat gl"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Paradigm shift</h3><p>&ldquo;Paradigm shift is the reclamation of your true authentic BIG I self.&rdquo;</p></div></li>
-          <li class="beat gl"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Activation prevention</h3><p>&ldquo;You don&rsquo;t absorb it. You observe it.&rdquo;</p></div></li>
+          <li class="beat gl"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Activation prevention</h3><p>&ldquo;Don&rsquo;t absorb it. Observe it.&rdquo;</p></div></li>
           <li class="beat gl"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Healing Human Disconnect</h3><p>&ldquo;Healing Human Disconnect starts with you.&rdquo;</p></div></li>
           <li class="beat gl"><span class="mk" aria-hidden="true"></span><div class="bt"><h3>Too healed</h3><p>&ldquo;When you heal, you&rsquo;re too healed to take them back.&rdquo;</p></div></li>
         </ol>
@@ -603,7 +614,7 @@
 <section class="sec program" id="program" aria-labelledby="pg-title">
   <div class="wrap program-grid">
     <div class="pg-visual" aria-hidden="false">
-      <img class="pg-cover pg-cover-solo" src="img/dossier-hnw.webp" width="640" height="640" alt="The guided Healing from Narcissistic Abuse dossier cover, pink with an embossed woman drawing back a curtain" loading="lazy" decoding="async">
+      <img class="pg-cover pg-cover-solo" src="img/journal-cover.webp" width="640" height="828" alt="The guided Healing from Narcissistic Abuse dossier cover, with an embossed woman drawing back a curtain" loading="lazy" decoding="async">
     </div>
     <div class="pg-copy">
       <p class="eyebrow">The video program</p>
