@@ -1355,3 +1355,4 @@ body { font-size: 18px; }
 .beat.cr .bt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23e3be8f' stroke-opacity='.45' stroke-width='.5'%3E%3Cpath d='M0 8 L14 14 L22 9 L34 18 L41 15'/%3E%3Cpath d='M100 50 L86 44 L80 52 L66 46 L58 53'/%3E%3Cpath d='M22 9 L25 0'/%3E%3Cpath d='M80 52 L83 60'/%3E%3C/g%3E%3C/svg%3E");background-size:100% 100%}
 .beat.gl .bt{background:linear-gradient(180deg,#fffaf0,#fbefd6);box-shadow:0 0 34px -8px rgba(227,190,143,.9)}
 @media (max-width:760px){.beat .bt{margin:6px 0}}
+.fb-page img[src$="/p29.webp"],.fb-face img[src$="/p29.webp"],.fb-page img[src$="/p30.webp"],.fb-face img[src$="/p30.webp"]{filter:none}
