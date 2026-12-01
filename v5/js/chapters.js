@@ -4,7 +4,6 @@
   'use strict';
   var NS = window.HNW = window.HNW || {};
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
-  var ACTS = ['Encode past', 'Decode present', 'Recode future'];
   var TAU = Math.PI * 2;
 
   var canvas, ctx, W, H, dpr, phone, cx, cy, R, parts = [], sprites = [], visible = false;
@@ -157,7 +156,7 @@
       ctx = canvas.getContext('2d');
       sprites = [sprite(240, 205, 150), sprite(230, 130, 150), sprite(255, 240, 228), sprite(140, 50, 75)];
       var gsap = window.gsap, self = this;
-      var hudAct = document.getElementById('hudAct'), hudNum = document.getElementById('hudNum'), hudBar = document.getElementById('hudBar');
+      var hudNum = document.getElementById('hudNum'), hudBar = document.getElementById('hudBar');
       var hud = stage.querySelector('.ch-hud');
       var intro = stage.querySelector('.ch-intro'), outro = stage.querySelector('.ch-outro');
       var slides = stage.querySelectorAll('.ch-list .ch-slide');
@@ -228,7 +227,6 @@
           for (var j = 0; j < starts.length; j++) if (tt >= starts[j] - 0.02) k = j;
           if (k >= 0) {
             hudNum.textContent = ROMAN[k];
-            hudAct.textContent = ACTS[Math.floor(k / 3)];
           }
           hudBar.style.transform = 'scaleX(' + clamp((tt - 2.0) / (oS - 2.0)).toFixed(4) + ')';
           var was = self.dark;
