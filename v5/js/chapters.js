@@ -105,7 +105,7 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     cx = W * (phone ? 0.5 : 0.62); cy = H * (phone ? 0.34 : 0.5);
     R = phone ? Math.min(W * 0.36, H * 0.2) : Math.min(W * 0.26, H * 0.34);
-    var n = phone ? 500 : 900;
+    var n = phone ? 320 : 900; /* 12-02: fewer on phones (was 500) */
     if (parts.length !== n) {
       parts = [];
       for (var i = 0; i < n; i++) {
@@ -163,39 +163,18 @@
 
       gsap.set([intro, outro], { xPercent: -50, yPercent: -50 });
       
-      var twEl = intro && intro.querySelector('.ch-type'), tw = [], twW = 0;
-      if (twEl) {
-        (function walk(n) {
-          Array.prototype.slice.call(n.childNodes).forEach(function (c) {
-            if (c.nodeType !== 3) return walk(c);
-            var fr = document.createDocumentFragment(), dots = c.parentNode.className === 'tw-dots';
-            c.textContent.split('').forEach(function (ch) {
-              var sp = document.createElement('span');
-              sp.className = 'tw-c'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = ch; fr.appendChild(sp);
-              twW += dots ? 3 : (ch === ' ' && tw.length && tw[tw.length - 1].d ? 4 : 1);
-              tw.push({ el: sp, w: twW, d: dots });
-            });
-            n.replaceChild(fr, c);
-          });
-        })(twEl);
-      }
-      var twP = { p: 0 };
-      function twDraw() {
-        var lim = twP.p * twW;
-        for (var q = 0; q < tw.length; q++) tw[q].el.classList.toggle('off', tw[q].w > lim + 0.001);
-      }
-      twDraw();
+      var S0 = 1.5; /* first station starts here (was 2.0): less scrolling past the announcement */
       var tl = gsap.timeline({ defaults: { ease: 'none' } });
       /* v4: the dark circle opens from a visible size and faster, so the block never starts with a near-empty screen */
-      tl.fromTo(dark, { clipPath: 'circle(14% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', duration: 0.55, ease: 'power1.inOut' }, 0)
-        .fromTo(intro, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 0.2)
-        .to(twP, { p: 1, duration: 1.1, ease: 'none', onUpdate: twDraw }, 0.32)
-        .to(intro, { autoAlpha: 0, y: -40, duration: 0.3, ease: 'power2.in' }, 1.7)
-        .to(hud, { opacity: 1, duration: 0.3 }, 1.8)
+      /* 12-02 (Judy note #5): dark layer open and the announcement fully shown from the first frame, so the section never
+         looks half-loaded on a phone; it only fades out when the first station comes in */
+      gsap.set(dark, { clipPath: 'circle(75% at 50% 50%)' }); gsap.set(intro, { autoAlpha: 1, y: 0 });
+      tl.to(intro, { autoAlpha: 0, y: -40, duration: 0.3, ease: 'power2.in' }, S0 - 0.3)
+        .to(hud, { opacity: 1, duration: 0.3 }, S0 - 0.2)
         .to(state, { f: 0, duration: 0.01 }, 0);
       var starts = [];
       Array.prototype.forEach.call(slides, function (sl, k) {
-        var s0 = 2.0 + k * 0.9;
+        var s0 = S0 + k * 0.9;
         starts.push(s0);
         var parts = sl.children;
         tl.fromTo(sl, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, s0)
@@ -204,7 +183,7 @@
           .to(parts, { y: -36, opacity: 0, duration: 0.18, stagger: 0.02, ease: 'power2.in' }, s0 + 0.68)
           .set(sl, { autoAlpha: 0 }, s0 + 0.9);
       });
-      var oS = 2.0 + slides.length * 0.9;
+      var oS = S0 + slides.length * 0.9;
       tl.to(hud, { opacity: 0, duration: 0.2 }, oS - 0.1)
         .to(state, { f: 10, duration: 0.5, ease: 'power2.inOut' }, oS - 0.2)
         .fromTo(outro, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out' }, oS + 0.1)
@@ -228,9 +207,9 @@
           if (k >= 0) {
             hudNum.textContent = ROMAN[k];
           }
-          hudBar.style.transform = 'scaleX(' + clamp((tt - 2.0) / (oS - 2.0)).toFixed(4) + ')';
+          hudBar.style.transform = 'scaleX(' + clamp((tt - S0) / (oS - S0)).toFixed(4) + ')';
           var was = self.dark;
-          self.dark = tt > 0.45;
+          self.dark = tt > 0.05;
           if (was !== self.dark && NS.syncHeader) NS.syncHeader();
       });
       this.total = total;

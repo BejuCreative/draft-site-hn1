@@ -397,7 +397,7 @@ html:not(.fx) .scroll-cue { display: none; }
 .ch-body { margin-top: 14px; font: 500 clamp(19px, 1.6vw, 23px)/1.45 var(--serif); color: rgba(243, 231, 227, .84); max-width: 19.08em; }
 
 .fx .ch-stage { height: 100vh; height: 100svh; overflow: hidden; }
-.fx .ch-dark { position: absolute; inset: 0; padding: 0; clip-path: circle(0% at 50% 50%); }
+.fx .ch-dark { position: absolute; inset: 0; padding: 0; clip-path: circle(75% at 50% 50%); }
 .fx .ch-slide { position: absolute; margin: 0; opacity: 0; visibility: hidden; }
 .fx .ch-list .ch-slide { left: clamp(24px, 7vw, 120px); bottom: 15vh; width: min(560px, 42vw); }
 .fx .ch-intro, .fx .ch-outro { left: 50%; top: 50%; width: min(900px, 88vw); max-width: none; }
@@ -1384,3 +1384,4 @@ body { font-size: 18px; }
 /* 12-02 Benas: quiet holiday-booklet links (hidden after Jan 1 by .holiday[data-until]) */
 .recog-foot .recog-hol{margin:18px 0 0;font:500 15.5px/1.5 var(--sans);font-style:normal}
 .art-holiday{margin:18px auto 0;text-align:center;font-size:15.5px}
+@media (max-width:759px){.fx .ch-intro{top:64%}}   /* 12-02: under the particle ring on phones, no empty band below */

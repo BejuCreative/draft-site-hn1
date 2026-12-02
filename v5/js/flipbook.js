@@ -13,7 +13,9 @@
   var k = 0, running = false;
   function pg(i) { return i ? pages[1 + (i - 1) % n] : COVER; }
   function set(img, src) { img.src = src; img.classList.toggle('is-cover', src === COVER); }
-  pages.forEach(function (src) { new Image().src = src; }); // preload so turns never flash
+  /* 12-02: preload the pages only when the book is near the screen (was: on page load, competing with the top of the page) */
+  var pre = function () { pages.forEach(function (src) { new Image().src = src; }); };
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); pre(); } }, { rootMargin: '1200px 0px' }); io.observe(fb); } else pre();
   set(L, pg(0)); set(R, pg(1));
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return; // static spread; the offer is always on top
