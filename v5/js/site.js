@@ -652,4 +652,4 @@
 })();
 
 
-(function () { var now = Date.now(); document.querySelectorAll('.holiday[data-until], .hol-badge[data-until]').forEach(function (e) { if (now > Date.parse(e.getAttribute('data-until'))) e.classList.add('is-over'); }); })();
+(function () { var now = Date.now(); document.querySelectorAll('.holiday[data-until], .hol-badge[data-until], .hol-x[data-until]').forEach(function (e) { if (now > Date.parse(e.getAttribute('data-until'))) e.classList.add('is-over'); }); })();
