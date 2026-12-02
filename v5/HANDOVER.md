@@ -2,6 +2,8 @@
 
 This folder is the complete new website for **https://www.healingnarcissisticwounds.com**. It is plain HTML, CSS and JavaScript. There is no build step, no database and nothing to install.
 
+> **Recommended (v6): don't replace the current site.** It runs email gates, the Rebecca100 gift page, affiliates, the members area and the quiz. Bring the new design INTO it instead: see **`INTEGRATION.md`**. The steps below are only for a full replacement.
+
 Steps marked **[needs your account]** must be done by someone with access to that account.
 
 ---
@@ -9,7 +11,7 @@ Steps marked **[needs your account]** must be done by someone with access to tha
 ## Quick steps (do them in this order)
 
 1. **Back up the current website** so you can switch back if anything goes wrong.
-2. **Upload everything in this folder** to the root of the website, keeping the folders exactly as they are. Skip the 3 note files listed below.
+2. **Upload everything in this folder** to the root of the website, keeping the folders exactly as they are. Skip the 4 note files listed below.
 3. **Keep the checkout and payment addresses working** (list in section 1). They belong to the existing checkout system.
 4. **Set `404.html` as the "page not found" page.**
 5. **Add the redirects** from `redirects.csv`. `REDIRECTS_HOWTO.md` explains how for each kind of host.
@@ -23,7 +25,7 @@ Steps marked **[needs your account]** must be done by someone with access to tha
 1. Take a backup of the current site first.
 2. Upload **everything inside this folder** to the root of the website, so `index.html` sits at `https://www.healingnarcissisticwounds.com/index.html`.
    - Keep the folder structure exactly as it is (`about/`, `articles/`, `books/`, `css/`, `divorcing-a-narcissist/`, `fonts/`, `free-video/`, `frostbitten-video/`, `img/`, `js/`, `media/`, `products/`, `program/`, `request-session/`) plus the files in the root.
-   - Do **not** upload these 3 files. They are notes for your team, not web pages: `HANDOVER.md`, `REDIRECTS_HOWTO.md`, `redirects.csv`.
+   - Do **not** upload these 4 files. They are notes for your team, not web pages: `HANDOVER.md`, `INTEGRATION.md`, `REDIRECTS_HOWTO.md`, `redirects.csv`.
 3. Keep these addresses working on your side. The new site links to them, and they are part of your existing checkout and payment system, so do not delete or redirect them:
    - `/authorize-checkout?program=narcissistic` ($497 video program)
    - `/authorize-checkout?program=thanksgiving-feuding` ($9.99 booklet)
