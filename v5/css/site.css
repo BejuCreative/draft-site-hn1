@@ -1381,3 +1381,24 @@ body { font-size: 18px; }
 .recog-foot .recog-hol{margin:18px 0 0;font:500 15.5px/1.5 var(--sans);font-style:normal}
 .art-holiday{margin:18px auto 0;text-align:center;font-size:15.5px}
 @media (max-width:759px){.fx .ch-intro{top:64%}}
+
+/* Mobile overflow fix (v6): long joined heading words ("Narcissistic Abuse") could not wrap at 36px on 360px phones,
+   which pushed the program grid wider than the screen and clipped the headline, price card and buttons on the right. */
+.program-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.program-grid > *, .pd-grid > *, .grid > * { min-width: 0; }
+.h2, .h3, h1, h2, h3 { overflow-wrap: break-word; }
+@media (max-width: 900px) { .program-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 430px) {
+  .h2 { font-size: clamp(27px, 8.6vw, 36px); }
+  .h2-quote { font-size: clamp(25px, 8vw, 32px); }
+  .pg-page { right: 14px; }
+}
+/* v6: 320px phones (iPhone SE 1st gen): buttons with the holiday badge wrap inside the screen; divorce cards may shrink. */
+.dv-cards { grid-template-columns: minmax(0, 1fr); }
+.dv-cards > * { min-width: 0; overflow-wrap: break-word; }
+@media (min-width: 900px) { .dv-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 430px) {
+  .btn { max-width: 100%; }
+  .btn:has(.hol-badge) { flex-wrap: wrap; text-align: center; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; }
+  .btn-lg { padding-left: 22px; padding-right: 22px; }
+}
