@@ -105,7 +105,7 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     cx = W * (phone ? 0.5 : 0.62); cy = H * (phone ? 0.34 : 0.5);
     R = phone ? Math.min(W * 0.36, H * 0.2) : Math.min(W * 0.26, H * 0.34);
-    var n = phone ? 320 : 900; /* 12-02: fewer on phones (was 500) */
+    var n = phone ? 320 : 900;
     if (parts.length !== n) {
       parts = [];
       for (var i = 0; i < n; i++) {
@@ -166,8 +166,6 @@
       var S0 = 1.5; /* first station starts here (was 2.0): less scrolling past the announcement */
       var tl = gsap.timeline({ defaults: { ease: 'none' } });
       /* v4: the dark circle opens from a visible size and faster, so the block never starts with a near-empty screen */
-      /* 12-02 (Judy note #5): dark layer open and the announcement fully shown from the first frame, so the section never
-         looks half-loaded on a phone; it only fades out when the first station comes in */
       gsap.set(dark, { clipPath: 'circle(75% at 50% 50%)' }); gsap.set(intro, { autoAlpha: 1, y: 0 });
       tl.to(intro, { autoAlpha: 0, y: -40, duration: 0.3, ease: 'power2.in' }, S0 - 0.3)
         .to(hud, { opacity: 1, duration: 0.3 }, S0 - 0.2)
